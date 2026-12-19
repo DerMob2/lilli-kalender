@@ -23,9 +23,9 @@ android {
             val ks = System.getenv("LILLI_KEYSTORE")
             if (ks != null && file(ks).exists()) {
                 storeFile = file(ks)
-                storePassword = System.getenv("LILLI_KEYSTORE_PASSWORD")
+                storePassword = System.getenv("LILLI_KEYSTORE_PASSWORD")?.trim()
                 keyAlias = System.getenv("LILLI_KEY_ALIAS") ?: "lilli"
-                keyPassword = System.getenv("LILLI_KEY_PASSWORD") ?: System.getenv("LILLI_KEYSTORE_PASSWORD")
+                keyPassword = (System.getenv("LILLI_KEY_PASSWORD") ?: System.getenv("LILLI_KEYSTORE_PASSWORD"))?.trim()
             }
         }
     }
