@@ -29,6 +29,7 @@ class Store(context: Context) {
         private set
 
     private val ink = mutableStateMapOf<String, List<Stroke>>()
+    private val loaded = HashMap<String, List<Stroke>>()
 
     private fun load(): AppData = try {
         if (dataFile.exists()) json.decodeFromString(AppData.serializer(), dataFile.readText()) else AppData()
@@ -44,7 +45,8 @@ class Store(context: Context) {
         io.launch { synchronized(this@Store) { writeAtomic(dataFile, json.encodeToString(AppData.serializer(), snapshot)) } }
     }
 
-    fun strokes(key: String): List<Stroke> = ink.getOrPut(key) { loadInk(key) }
+    /** Liest ohne während der Darstellung Zustand zu schreiben; Geladenes wird zwischengespeichert. */
+    fun strokes(key: String): List<Stroke> = ink[key] ?: loaded.getOrPut(key) { loadInk(key) }
 
     fun setStrokes(key: String, list: List<Stroke>) {
         ink[key] = list
@@ -58,6 +60,7 @@ class Store(context: Context) {
 
     fun deleteInk(key: String) {
         ink.remove(key)
+        loaded.remove(key)
         io.launch { File(inkDir, "$key.json").delete() }
     }
 

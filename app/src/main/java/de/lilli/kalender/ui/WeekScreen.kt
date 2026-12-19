@@ -212,7 +212,7 @@ private fun WeekGrid(
                         p.occ, isSelected = selected?.event?.id == e.id && selected.day == p.occ.day,
                         modifier = Modifier
                             .offset(x = colW * p.dayIndex + w * p.lane + 3.dp, y = top + 2.dp)
-                            .size(w - 6.dp, (h - 4.dp).coerceAtLeast(22.dp)),
+                            .size((w - 6.dp).coerceAtLeast(8.dp), (h - 4.dp).coerceAtLeast(22.dp)),
                     )
                 }
                 InkLayer(
